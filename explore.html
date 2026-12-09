@@ -234,12 +234,14 @@ footer.site-footer a:hover{color:var(--ink)}
   <div class="tabs">
     <button id="tab-gene" class="on">Gene</button>
     <button id="tab-assay">Assays</button>
-    <button id="tab-cmp">Compare</button>
+    <!-- HIDDEN: Compare tab temporarily disabled. To restore, uncomment this line and the panel-cmp section below. Data in data/cmp/ is current. -->
+    <!-- <button id="tab-cmp">Compare</button> -->
   </div>
 
   <section class="panel" id="panel-gene"><div class="loading">Loading the gene index&hellip;</div></section>
   <section class="panel hide" id="panel-assay"><div class="loading">Loading assays&hellip;</div></section>
-  <section class="panel hide" id="panel-cmp"><div class="loading">Loading&hellip;</div></section>
+  <!-- HIDDEN: Compare panel temporarily disabled; restore together with the tab button above. -->
+  <!-- <section class="panel hide" id="panel-cmp"><div class="loading">Loading&hellip;</div></section> -->
 </div>
 
 <footer class="site-footer">
@@ -247,12 +249,12 @@ footer.site-footer a:hover{color:var(--ink)}
   <span><a href="index.html">Paper site</a> &middot; <a href="https://github.com/yuncongmao/TFuncDB">GitHub</a></span>
 </footer>
 
-<script src="assets/explore.js?v=1796239074" defer></script>
+<script src="assets/explore.js?v=1796787598" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1796239074';
+  var __EXPECTED_BUILD__ = '1796787598';
   var KEY = '__BUILD_EXPLORE';
   addEventListener('load', function () {
     setTimeout(function () {
