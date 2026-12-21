@@ -204,6 +204,12 @@ button{font:inherit;color:inherit}
 .fx-empty{font-family:var(--sans);font-size:13px;color:var(--ink-3)}
 .fx-cap{font-family:var(--sans);font-size:13px;line-height:1.55;color:var(--ink-3);margin:14px 0 0}
 .fx-cap b{color:var(--ink);font-weight:600}
+/* overview video */
+.vhero{margin:0 0 30px;background:#000;border-radius:12px;overflow:hidden;position:relative;line-height:0}
+.vhero video{width:100%;height:auto;display:block}
+.vhero .vcap{line-height:1.45;font-family:var(--sans);font-size:12.5px;color:var(--ink-3);
+  background:var(--bg);padding:10px 2px 0}
+@media (max-width:640px){.vhero{border-radius:8px;margin-bottom:22px}}
 details.fx-src{margin-top:16px}
 details.fx-src summary{font-family:var(--sans);font-size:12.5px;color:var(--ink-3);cursor:pointer;list-style:none}
 details.fx-src summary::-webkit-details-marker{display:none}
@@ -318,6 +324,16 @@ details.fx-src img{width:100%;height:auto;display:block}
 
 <main class="post" id="main">
 
+<figure class="vhero">
+  <video controls playsinline preload="metadata" poster="static/video/poster.jpg"
+         aria-label="Overview of TFuncDB and FuncMap">
+    <source src="static/video/overview.mp4" type="video/mp4">
+    Your browser cannot play this video. <a href="static/video/overview.mp4">Download it instead</a>.
+  </video>
+</figure>
+<p class="vcap">A 72-second overview of what TFuncDB and FuncMap are and how they fit together. No sound.</p>
+
+
 <section>
   <h2>Transcriptional response is not functional outcome</h2>
   <p>Understanding how genetic perturbations affect cellular function is a central goal of T&nbsp;cell engineering, with direct implications for cancer therapeutics. Recent perturbation models have made real progress in predicting transcriptional responses &mdash; but a change in gene expression does not necessarily translate into proliferation, persistence, or cytotoxicity.</p>
@@ -336,7 +352,7 @@ details.fx-src img{width:100%;height:auto;display:block}
     <div><span class="n" data-k>26,580</span><span class="l">genes</span></div>
     <div><span class="n" data-k>1,237,673</span><span class="l">gene-level effects</span></div>
   </div>
-  <p class="cap">Studies published between 2018 and 2026. The corpus spans 109,273 unique gene-by-perturbation-type combinations, a mean of 6,838 effects per assay, and covers human (122 assays), mouse (48) and rat (11) studies, with both TCR (117) and CAR (64) T&nbsp;cell assays. CRISPR knockout is the largest modality at 131 assays and 1,035,318 effects. Against BioGRID ORCS (v2.0.18) the corpus holds 5.4&times; more primary T&nbsp;cell publications, 5.8&times; more functional screens and 1.6&times; more metadata fields.</p>
+  <p class="cap">Studies published between 2018 and 2026. The corpus spans 109,273 unique gene-by-perturbation-type combinations, a mean of 6,838 effects per assay, and covers human (122 assays), mouse (48) and rat (11) studies, with both TCR (117) and CAR (64) T&nbsp;cell assays. CRISPR knockout is the largest modality at 131 assays and 1,035,318 effects.</p>
 
   <div class="fx">
     <div class="fx-h">What the corpus contains</div>
@@ -346,15 +362,7 @@ details.fx-src img{width:100%;height:auto;display:block}
 
   <p>These outcomes were interrogated under diverse conditions &mdash; marker-based sorting (45 assays), tumor challenge (45), chronic stimulation (28), proliferation-based selection (25), in&nbsp;vivo trafficking (12), activation (8), infection (8), immunosuppression (6) and no selection (4). Preserving those contexts alongside the readouts is what distinguishes proliferation under acute activation from sustained expansion or persistence during repeated antigen exposure.</p>
 
-  <div class="update-note">
-    <p><b>Compared with existing resources.</b> TFuncDB was benchmarked against three perturbation screening resources &mdash; BioGRID ORCS, FITdb and TCPGdb. It provides the broadest primary T&nbsp;cell coverage and the richest experimental metadata, capturing <b>64 of the 66 schema metadata fields</b> against at most 41 in the others.</p>
-    <p>TFuncDB holds 38 primary T&nbsp;cell publications against 7, 26 and 18, and 93 functional screens against 16, 37 and 27 &mdash; 1.5&ndash;5.4&times; more publications, 2.5&ndash;5.8&times; more screens and 1.6&ndash;3.0&times; more metadata fields than any one of them. Shared perturbation measurements agree essentially perfectly (Spearman&nbsp;&rho;&nbsp;&ge;&nbsp;0.9999), so the added coverage does not come at the cost of fidelity to the original data.</p>
-  </div>
 
-  <div class="fx">
-    <div id="fx-orcs"></div>
-    <p class="fx-cap">Coverage against <b>BioGRID ORCS</b> (v2.0.18), <b>FITdb</b> and <b>TCPGdb</b>. Screens are counted on a single definition &mdash; one perturbation library, one cellular system, one intervention method &mdash; so FITdb and TCPGdb entries were split or merged to match; single-cell Perturb-seq and non-T&nbsp;cell screens were excluded. Metadata fields are the 66 fields of the schema (Supplementary Table&nbsp;1), credited when their information could be read for at least one T&nbsp;cell screen from any part of the resource.</p>
-  </div>
 </section>
 
 <section id="curator">
@@ -443,9 +451,13 @@ details.fx-src img{width:100%;height:auto;display:block}
   <p>Across a wider test &mdash; <strong>30 in&nbsp;vivo assay readouts from 10 studies</strong>, each held out in turn with 200 randomly chosen anchors &mdash; the median Spearman correlation was <strong>0.24</strong> and the median enriched-hit AUROC <strong>0.79</strong>. For 18 readouts from eight studies those rise to 0.40 and 0.87. The exceptions are informative: in the 12 trafficking readouts from Kendirli et&nbsp;al. and Hong et&nbsp;al., effect-size correlation collapses to near zero while hit AUROC stays above chance, reaching 0.90. Comparable trafficking readouts are thinly represented in the corpus, which is the likeliest explanation.</p>
 
   <div class="fx">
-    <div class="fx-h">Held-out study &mdash; Liu 2026, plus 30 readouts from 10 held-out studies</div>
-    <img src="static/images/fig6.png" alt="FuncMap extends a focused in vivo screen to genome-wide prediction in a held-out study." style="width:100%;height:auto;display:block" loading="lazy">
-    <p class="fx-cap"><span class="lab">Figure 6.</span> <b>(a)</b> The workflow: roughly 200 genes are measured in a focused in&nbsp;vivo screen and used as anchors for genome-wide prediction. <b>(b)</b> Performance across the three primary Liu et&nbsp;al. assays using 200 anchors each (10 genes previously called enriched hits in other loss-of-function screens, plus 190 drawn at random); means across five runs with s.d. error bars, computed over all 32 confirmed enriched hits. FuncMap reaches an enriched-hit AUROC of <b>0.803</b>, Spearman&nbsp;&rho; <b>0.241</b>, precision@200 <b>0.018</b> and recall@200 <b>0.333</b> &mdash; the highest mean on all four. About 7.6 hits per run fall among the revealed anchors; each is re-scored with that gene moved into the query set, so its own measurement never contributes to its rank. <b>(c,&nbsp;d)</b> Measured log<sub>2</sub> fold change against FuncMap genome-wide rank percentile for the IFN-&gamma; screen <b>(c)</b> and the tumor and spleen abundance screens <b>(d)</b>, with 18,912 genes ranked. By median rank across runs, 7 of 12 IFN-&gamma; hits, 6 of 12 tumor-abundance hits and 3 of 8 spleen-abundance hits reach the top decile. <b>(e)</b> Leave-one-study-out evaluation across 30 in&nbsp;vivo readouts from 10 studies, 200 random anchors per assay, showing Spearman&nbsp;&rho; and enriched-hit AUROC per readout.</p>
+    <div class="fx-h">Held-out study &mdash; Liu 2026, 200 revealed genes per assay</div>
+    <div id="fx-fig6"></div>
+    <p class="fx-cap">Pick a metric to compare FuncMap against the seven baselines on the three primary Liu&nbsp;et&nbsp;al. assays, all held out from training. Hover or focus a bar for the gap to FuncMap. AssayFormer has no Spearman bar in the published figure, so it is absent from that metric. <b>FuncMap’s four values and AssayFormer’s AUROC are the figures stated in the paper; the remaining bars were measured from the published figure</b> and are accurate to about &plusmn;0.003 &mdash; the measurement recovers AssayFormer’s stated 0.704 exactly.</p>
+    <details class="fx-src"><summary>The figure as it appears in the paper</summary>
+      <div class="in"><img src="static/images/fig6.png" alt="FuncMap extends a focused in vivo screen to genome-wide prediction in a held-out study." loading="lazy"></div>
+      <p class="fx-cap"><span class="lab">Figure 6.</span> <b>(a)</b> The workflow: roughly 200 genes are measured in a focused in&nbsp;vivo screen and used as anchors for genome-wide prediction. <b>(b)</b> Performance across the three primary Liu et&nbsp;al. assays using 200 anchors each (10 genes previously called enriched hits in other loss-of-function screens, plus 190 drawn at random); means across five runs with s.d. error bars, computed over all 32 confirmed enriched hits. FuncMap reaches an enriched-hit AUROC of <b>0.803</b>, Spearman&nbsp;&rho; <b>0.241</b>, precision@200 <b>0.018</b> and recall@200 <b>0.333</b> &mdash; the highest mean on all four. About 7.6 hits per run fall among the revealed anchors; each is re-scored with that gene moved into the query set, so its own measurement never contributes to its rank. <b>(c,&nbsp;d)</b> Measured log<sub>2</sub> fold change against FuncMap genome-wide rank percentile for the IFN-&gamma; screen <b>(c)</b> and the tumor and spleen abundance screens <b>(d)</b>, with 18,912 genes ranked. By median rank across runs, 7 of 12 IFN-&gamma; hits, 6 of 12 tumor-abundance hits and 3 of 8 spleen-abundance hits reach the top decile. <b>(e)</b> Leave-one-study-out evaluation across 30 in&nbsp;vivo readouts from 10 studies, 200 random anchors per assay, showing Spearman&nbsp;&rho; and enriched-hit AUROC per readout.</p>
+    </details>
   </div>
 
 </section>
@@ -462,7 +474,7 @@ details.fx-src img{width:100%;height:auto;display:block}
   <ul class="plain">
     <li><strong><a href="https://www.biorxiv.org/content/10.64898/2026.12.02.770971v1" target="_blank" rel="noopener">Preprint on bioRxiv</a></strong> &mdash; the full paper with supplementary information.</li>
     <li><strong><a href="explore.html">Browse the corpus online</a></strong> &mdash; search any of the 26,580 genes and see its harmonized effect in every assay that measured it, with the full experimental context.</li>
-    <li><strong><a href="paper/funcmap-preprint.pdf?v=1797820131#page=24">Metadata schema</a></strong> &mdash; the seven-block schema and direction conventions used by the curation agent.</li>
+    <li><strong><a href="paper/funcmap-preprint.pdf?v=1797823612#page=24">Metadata schema</a></strong> &mdash; the seven-block schema and direction conventions used by the curation agent.</li>
     <li><strong><a href="https://huggingface.co/datasets/ymao17/TFuncDB">Corpus on Hugging Face</a></strong> &mdash; the harmonized gene-level perturbation effects with all seven metadata blocks.</li>
     <li><strong><a href="https://huggingface.co/ymao17/funcmap">FuncMap weights on Hugging Face</a></strong> &mdash; trained model weights.</li>
     <li><strong><a href="https://github.com/yuncongmao/TFuncDB">Code on GitHub</a></strong> &mdash; the multi-agent curation pipeline, the FuncMap implementation and the training and evaluation harness; <a href="https://github.com/yuncongmao/TFuncDB/tree/main/figures">figure scripts</a> reproduce the analyses reported in the paper.</li>
@@ -511,12 +523,12 @@ details.fx-src img{width:100%;height:auto;display:block}
   });
 })();
 </script>
-<script src="assets/figs.js?v=1797820131" defer></script>
+<script src="assets/figs.js?v=1797823612" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1797820131';
+  var __EXPECTED_BUILD__ = '1797823612';
   var KEY = '__BUILD_FIGS';
   addEventListener('load', function () {
     setTimeout(function () {

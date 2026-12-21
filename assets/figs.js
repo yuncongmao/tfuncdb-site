@@ -1,4 +1,4 @@
-/*build*/window.__BUILD_FIGS = '1797820131';
+/*build*/window.__BUILD_FIGS = '1797823612';
 /* Native figures — benchmark explorer reads the paper's Source Data CSVs. */
 (function () {
 'use strict';
@@ -312,54 +312,6 @@ window.__corpus = function (host) {
   bar(); draw();
 };
 
-/* ── corpus vs BioGRID ORCS ─────────────────────────────────── */
-var ORCS = [
-  ['Primary T-cell publications', 38, [['BioGRID ORCS', 7], ['FITdb', 26], ['TCPGdb', 18]]],
-  ['Functional screens', 93, [['BioGRID ORCS', 16], ['FITdb', 37], ['TCPGdb', 27]]],
-  ['Metadata fields (of 66)', 64, [['BioGRID ORCS', 41], ['FITdb', 35], ['TCPGdb', 21]]]
-];
-var ORCS_COL = ['#8d7fa6', '#2f9fb5', '#8fd3c3'];
-
-window.__orcs = function (host) {
-  function draw() {
-    var W = Math.max(300, Math.min(host.clientWidth || 680, 920));
-    var narrow = W < 620, L = narrow ? 0 : 212, rowH = narrow ? 104 : 86;
-    var H = ORCS.length * rowH + 30;
-    host.innerHTML = '';
-    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, width: '100%', style: 'display:block' }, host);
-    var right = 62, x0 = narrow ? 0 : L, bw = W - x0 - right;
-    label(svg, W - 2, 12, 'Fold more', { size: 10.5, anchor: 'end', fill: F.INK3 });
-    label(svg, W - 2, 24, 'in TFuncDB', { size: 10.5, anchor: 'end', fill: F.INK3 });
-    ORCS.forEach(function (r, i) {
-      var y = i * rowH + 34, mine = r[1], others = r[2];
-      var max = mine;
-      others.forEach(function (o) { if (o[1] > max) max = o[1]; });
-      if (narrow) label(svg, 0, y - 6, r[0], { size: 11.5, fill: F.INK });
-      else label(svg, L - 14, y + 26, r[0], { size: 12.5, fill: F.INK2, anchor: 'end' });
-      var rows = [['TFuncDB', mine, F.RED]].concat(others.map(function (o, j) {
-        return [o[0], o[1], ORCS_COL[j]];
-      }));
-      rows.forEach(function (p, j) {
-        var yy = y + j * 16, w = Math.max(2, p[1] / max * bw);
-        var g = el('g', {}, svg);
-        el('rect', { x: x0, y: yy, width: w, height: 13, rx: 1.5, fill: p[2] }, g);
-        label(g, x0 + w + 6, yy + 10.5, String(p[1]), { size: 11, fill: j ? F.INK3 : F.INK });
-        var t = el('title', {}, g); t.textContent = p[0] + ': ' + p[1];
-        if (j) label(svg, W - 2, yy + 10.5, (mine / p[1]).toFixed(1) + '\u00d7',
-          { size: 11, anchor: 'end', fill: F.INK3 });
-      });
-    });
-    var lg = el('g', {}, svg), lx = x0;
-    [['TFuncDB', F.RED]].concat(ORCS[0][2].map(function (o, j) { return [o[0], ORCS_COL[j]]; }))
-      .forEach(function (p) {
-        el('rect', { x: lx, y: H - 13, width: 9, height: 9, rx: 1.5, fill: p[1] }, lg);
-        label(lg, lx + 13, H - 5, p[0], { size: 11, fill: F.INK3 });
-        lx += 13 + p[0].length * 6.1 + 16;
-      });
-  }
-  draw();
-  addEventListener('resize', draw);
-};
 })();
 
 /* ── in vivo screen design (Figure 6) ───────────────────────── */
@@ -533,8 +485,6 @@ function fail(host, href) {
 function boot() {
   var c = document.getElementById('fx-corpus');
   if (c) window.__corpus(c);
-  var o = document.getElementById('fx-orcs');
-  if (o) window.__orcs(o);
   var fl = document.getElementById('fx-flow');
   if (fl) window.__flow(fl);
   var f6 = document.getElementById('fx-fig6');

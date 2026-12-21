@@ -1,0 +1,50 @@
+{
+ "metrics": [
+  "Enriched AUROC",
+  "Signed Spearman ρ",
+  "Enriched Precision@200",
+  "Enriched Recall@200"
+ ],
+ "data": {
+  "Enriched AUROC": {
+   "Gene mean": 0.6288,
+   "kNN": 0.6186,
+   "SVD": 0.6322,
+   "CatBoost": 0.5913,
+   "AssayFormer": 0.704,
+   "TabICL": 0.5776,
+   "Kumo": 0.5127,
+   "FuncMap": 0.803
+  },
+  "Signed Spearman ρ": {
+   "Gene mean": 0.1763,
+   "kNN": 0.1978,
+   "SVD": 0.2068,
+   "CatBoost": 0.2068,
+   "TabICL": 0.2104,
+   "Kumo": 0.2392,
+   "FuncMap": 0.241
+  },
+  "Enriched Precision@200": {
+   "Gene mean": 0.0132,
+   "kNN": 0.0115,
+   "SVD": 0.0106,
+   "CatBoost": 0.0091,
+   "AssayFormer": 0.004,
+   "TabICL": 0.0109,
+   "Kumo": 0.0112,
+   "FuncMap": 0.018
+  },
+  "Enriched Recall@200": {
+   "Gene mean": 0.2366,
+   "kNN": 0.2074,
+   "SVD": 0.1869,
+   "CatBoost": 0.1548,
+   "AssayFormer": 0.0789,
+   "TabICL": 0.1811,
+   "Kumo": 0.1869,
+   "FuncMap": 0.333
+  }
+ },
+ "note": "Liu 2026 held out; 200 anchors per assay; mean of five runs."
+}
