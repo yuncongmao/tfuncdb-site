@@ -249,18 +249,32 @@ footer.site-footer a:hover{color:var(--ink)}
   <span><a href="index.html">Paper site</a> &middot; <a href="https://github.com/yuncongmao/TFuncDB">GitHub</a></span>
 </footer>
 
-<script src="assets/explore.js?v=1797823612" defer></script>
+<script src="assets/explore.js?v=1797825195" defer></script>
 
 <script>
 /* If the browser kept an old copy of the JS, say so instead of failing silently. */
 (function () {
-  var __EXPECTED_BUILD__ = '1797823612';
+  var __EXPECTED_BUILD__ = '1797825195';
   var KEY = '__BUILD_EXPLORE';
   addEventListener('load', function () {
     setTimeout(function () {
       var got = window[KEY];
-      if (__EXPECTED_BUILD__ === '0' || got === __EXPECTED_BUILD__) return;
+      if (!(__EXPECTED_BUILD__ === '0' || got === __EXPECTED_BUILD__)) show();
+    }, 400);
+    /* The versioned-asset check above cannot catch a stale copy of this HTML, because
+       stale HTML asks for its own matching JS. Ask the server what the current build is. */
+    try {
+      fetch('build.txt?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.text() : null; })
+        .then(function (txt) {
+          if (txt && txt.trim() !== __EXPECTED_BUILD__ && __EXPECTED_BUILD__ !== '0') show();
+        })
+        .catch(function () {});
+    } catch (e) {}
+    function show() {
+      if (document.getElementById('__stalebar')) return;
       var b = document.createElement('div');
+      b.id = '__stalebar';
       b.setAttribute('style', 'position:fixed;left:0;right:0;bottom:0;z-index:999;' +
         'background:#111113;color:#fff;font:14px Inter,system-ui,sans-serif;' +
         'padding:13px 18px;display:flex;gap:14px;align-items:center;justify-content:center');
@@ -274,7 +288,7 @@ footer.site-footer a:hover{color:var(--ink)}
       };
       b.appendChild(a);
       document.body.appendChild(b);
-    }, 400);
+    }
   });
 })();
 </script>

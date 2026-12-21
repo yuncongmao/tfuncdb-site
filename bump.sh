@@ -21,4 +21,8 @@ for page, asset in pairs:
                lambda m: m.group(1) + '?v=' + build + (m.group(3) or '') + m.group(4), h)
     open(page, 'w', encoding='utf-8').write(h)
     print(page, '->', asset + '?v=' + build)
+# An unversioned marker the page fetches with no-store, so a browser holding a
+# stale copy of the HTML itself can detect it. Versioned assets cannot catch that.
+open('build.txt', 'w', encoding='utf-8').write(build + '\n')
+print('build.txt ->', build)
 PY
